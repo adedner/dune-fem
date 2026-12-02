@@ -93,3 +93,19 @@ torture-26.04-gcc-15-20:
   variables:
     DUNECI_TOOLCHAIN: gcc-15-20
   tags: [duneci]
+
+check-github-api:
+  image: registry.dune-project.org/docker/ci/ubuntu:26.04
+  before_script: []
+  script:
+    - |
+      curl --silent --show-error \
+        --dump-header /tmp/github-headers \
+        --output /tmp/github-body \
+        --write-out 'HTTP %{http_code}\n' \
+        https://api.github.com/
+      cat /tmp/github-headers
+      cat /tmp/github-body
+  when: manual
+  tags: [duneci]
+
